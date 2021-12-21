@@ -36,6 +36,8 @@ prepare() {
 }
 
 build() {
+  mkdir -p "${srcdir}"/build-${MSYSTEM} && cd "${srcdir}"/build-${MSYSTEM}
+
   local -a extra_config
   case "$CARCH" in
     i?86|x86_64)
@@ -48,35 +50,22 @@ build() {
 
   CFLAGS+=" -std=gnu17 -Wno-attributes -Wno-ignored-attributes"
 
-  # Build static version
-  mkdir -p "${srcdir}/static-${MSYSTEM}" && cd "${srcdir}/static-${MSYSTEM}"
-  ../${_realname}-${pkgver}/configure \
-    --prefix=${MINGW_PREFIX} \
-    --enable-cxx \
-    "${extra_config[@]}" \
-    --enable-static \
-    --disable-shared
-  make
-
-  # Build shared version
-  mkdir -p "${srcdir}/shared-${MSYSTEM}" && cd "${srcdir}/shared-${MSYSTEM}"
   ../${_realname}-${pkgver}/configure \
     --prefix=${MINGW_PREFIX} \
     --enable-cxx \
     "${extra_config[@]}" \
     --disable-static \
     --enable-shared
+
   make
 }
 
 check() {
-  cd "shared-${MSYSTEM}"
+  cd "${srcdir}/build-${MSYSTEM}"
   make check
 }
 
 package() {
-  cd "${srcdir}/static-${MSYSTEM}"
-  make DESTDIR="${pkgdir}" install
-  cd "${srcdir}/shared-${MSYSTEM}"
+  cd "${srcdir}/build-${MSYSTEM}"
   make DESTDIR="${pkgdir}" install
 }
