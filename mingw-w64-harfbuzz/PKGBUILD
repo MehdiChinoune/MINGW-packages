@@ -67,15 +67,6 @@ prepare() {
 }
 
 build() {
-  local -a _static_flags=(
-    -DGIO_STATIC_COMPILATION
-    -DGLIB_STATIC_COMPILATION
-    -DGMODULE_STATIC_COMPILATION
-    -DGOBJECT_STATIC_COMPILATION
-    -DGRAPHITE2_STATIC
-    -DCAIRO_WIN32_STATIC_BUILD
-  )
-
   declare -a _meson_opts=(
     --prefix="${MINGW_PREFIX}"
     --buildtype=plain
@@ -94,31 +85,19 @@ build() {
     -Dgpu=disabled
   )
 
-  CFLAGS+=" ${_static_flags[@]}" \
-    CXXFLAGS+=" ${_static_flags[@]}" \
-    MSYS2_ARG_CONV_EXCL="--prefix=" \
-    meson setup \
-    --default-library=static \
-    -Dintrospection=disabled \
-    "${_meson_opts[@]}" \
-    "build-${MSYSTEM}-static" \
-    "${_realname}-${pkgver}"
-
-  meson compile -C "build-${MSYSTEM}-static"
-
   MSYS2_ARG_CONV_EXCL="--prefix=" \
     meson setup \
     --default-library=shared \
     -Dintrospection=enabled \
     "${_meson_opts[@]}" \
-    "build-${MSYSTEM}-shared" \
+    "build-${MSYSTEM}" \
     "${_realname}-${pkgver}"
 
-  meson compile -C "build-${MSYSTEM}-shared"
+  meson compile -C "build-${MSYSTEM}"
 }
 
 check() {
-  cd "build-${MSYSTEM}-shared"
+  cd "build-${MSYSTEM}"
 
   meson setup -Dtests=enabled "${srcdir}/${_realname}-${pkgver}"
   meson compile
@@ -128,9 +107,7 @@ check() {
 package_harfbuzz() {
   pkgdesc+=" (mingw-w64)"
 
-  meson install -C "build-${MSYSTEM}-static" --destdir "${pkgdir}"
-
-  meson install -C "build-${MSYSTEM}-shared" --destdir "${pkgdir}"
+  meson install -C "build-${MSYSTEM}" --destdir "${pkgdir}"
 
   mkdir -p "${srcdir}/dest-docs${MINGW_PREFIX}/share"
   mv "${pkgdir}${MINGW_PREFIX}/share/gtk-doc" "${srcdir}/dest-docs${MINGW_PREFIX}/share/gtk-doc"
