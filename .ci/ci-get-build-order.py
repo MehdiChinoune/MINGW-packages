@@ -27,7 +27,7 @@ def get_toplevel() -> str:
 
 
 def get_base_ref() -> str:
-    for ref in ("upstream/master", "origin/master", "master"):
+    for ref in ("origin/updates", "updates"):
         res = subprocess.run(
             ("git", "rev-parse", "--verify", "--quiet", ref),
             stdout=subprocess.DEVNULL,
