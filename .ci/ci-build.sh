@@ -115,7 +115,7 @@ message 'Building packages' "${packages[@]}"
 message 'Adding an empty local repository'
 repo-add "$PWD/artifacts/ci.db.tar.gz"
 sed -i '1s|^|[ci]\nServer = file://'"$PWD"'/artifacts/\nSigLevel = Never\n|' /etc/pacman.conf
-pacman -Sy
+pacman -Sy --disable-download-timeout
 
 # Remove git and python
 pacman -R --recursive --unneeded --noconfirm --noprogressbar git python
@@ -129,7 +129,6 @@ export MAKEPKG_LINT_PKGBUILD=1
 message 'Building packages'
 for package in "${packages[@]}"; do
     echo "::group::[build] ${package}"
-    execute 'Clear cache' pacman -Scc --noconfirm
     execute 'Fetch keys' "$DIR/fetch-validpgpkeys.sh"
     rm -rf B && cp -r "${package}" B && cd B
     message 'Building binary'
