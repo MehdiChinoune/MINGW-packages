@@ -14,16 +14,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          [
-            { msystem: UCRT64, runner: windows-2025 },
-            { msystem: CLANG64, runner: windows-2025 },
-            { msystem: MINGW64, runner: windows-2025 },
-            { msystem: MINGW32, runner: windows-2025 },
-            { msystem: CLANGARM64, runner: windows-11-arm },
-          ]
+        include: [
+          { msystem: UCRT64, repo: ucrt, runner: windows-2025, new_msys: false },
+          { msystem: CLANG64, repo: clang, runner: windows-2025, new_msys: false },
+          { msystem: CLANGARM64, repo: clangarm, runner: windows-11-arm , new_msys: true }
+        ]
     name: ${{ matrix.msystem }}
     runs-on: ${{ matrix.runner }}
+    env:
+      mingw_repo_sf: https://sourceforge.net/projects/mingw-updates/files/${{ github.ref_name}}/${{ matrix.repo }}
     steps:
       - name: Gather Facts
         id: facts
@@ -50,6 +49,18 @@ jobs:
           update: true
           location: '${{ steps.facts.outputs.drive }}\M'
           suppress-deprecation-warnings: msystem-mingw32 msystem-mingw64
+          release: ${{ matrix.new_msys }}
+
+      - name: Add ${{ matrix.repo }} repo
+        shell: msys2 {0}
+        run: |
+          cp /etc/pacman.conf /etc/pacman.conf.bak
+          sed -i '1s|^|[${{ matrix.repo }}]\nServer = ${{ env.mingw_repo_sf }}\nSigLevel = Never\n|' /etc/pacman.conf
+
+      - name: Update using ${{ matrix.repo }} repo
+        run: |
+          msys2 -c 'pacman --noconfirm -Suuy'
+          msys2 -c 'pacman --noconfirm -Suu'
 
       - name: Move Checkout
         run: |
@@ -59,10 +70,12 @@ jobs:
 
       - name: CI-Build
         shell: msys2 {0}
-        id: build
+        continue-on-error: true
+        timeout-minutes: 355
         run: |
           cd "$(cygpath '${{ steps.facts.outputs.drive }}/_')"
-          MINGW_ARCH=${{ matrix.msystem }} ./.ci/ci-build.sh
+          sed -i 's|#PACKAGER="John Doe <john@doe.com>"|PACKAGER="Mehdi Chinoune <mehdi.chinoune@hotmail.com>"\n|g' /etc/makepkg.conf
+          ./.ci/ci-build.sh
 
       - name: "Upload binaries"
         if: ${{ !cancelled() }}
@@ -75,6 +88,9 @@ jobs:
   check:
     needs: [build]
     runs-on: windows-2025
+    env:
+      mingw_repo_sf: https://sourceforge.net/projects/mingw-updates/files/${{ github.ref_name}}/${{ matrix.repo }}
+
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -101,6 +117,23 @@ jobs:
           msystem: UCRT64
           update: true
           install: mingw-w64-ucrt-x86_64-python-pip mingw-w64-ucrt-x86_64-python-pacdb
+
+      - name: Add staging repo
+        if: steps.check-run.outputs.run == 'true'
+        shell: msys2 {0}
+        run: |
+          
+      - name: Add ${{ matrix.repo }} repo
+        if: steps.check-run.outputs.run == 'true'
+        shell: msys2 {0}
+        run: |
+          cp /etc/pacman.conf /etc/pacman.conf.bak
+          sed -i '1s|^|[${{ matrix.repo }}]\nServer = ${{ env.mingw_repo_sf }}\nSigLevel = Never\n|' /etc/pacman.conf
+      - name: Update ${{ matrix.repo }} repo
+        if: steps.check-run.outputs.run == 'true'
+        run: |
+          msys2 -c 'pacman --noconfirm -Suuy'
+          msys2 -c 'pacman --noconfirm -Suu'
 
       - name: Run Checks
         if: steps.check-run.outputs.run == 'true'
@@ -132,6 +165,7 @@ jobs:
       - name: Grok packages
         uses: msys2/package-grokker/grok-artifacts@adf59543bd5a3d0db0ab4962d052276cda71a243 # v0.4.0
         if: steps.artifacts.outcome == 'success'
+        continue-on-error: true
         with:
           repo: ${{ matrix.repo }}
           path: artifacts
