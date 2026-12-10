@@ -119,5 +119,6 @@ build() {
 package() {
   DESTDIR="${pkgdir}" cmake --install "build-${MSYSTEM}"
   
-  install -vDm644 "FreeRDP-${pkgver}/LICENSE" -t "${pkgdir}${MINGW_PREFIX}/share/licenses/${_realname}"
+  install -vDm644 FreeRDP-${pkgver}/LICENSE \
+    -t "${pkgdir}"${MINGW_PREFIX}/share/licenses/${_realname}
 }
