@@ -27,7 +27,7 @@ noextract=("${_realname}-${pkgver}-source.tar.bz2")
 if (( _bootstrap )); then
   # stage 0 compiler
   makedepends+=("${MINGW_PACKAGE_PREFIX}-msitools")
-  if [[ ${MSYSTEM} == CLANGARM64 ]]; then
+  if [[ ${CARCH} == aarch64 ]]; then
     source+=("https://downloads.sourceforge.net/project/sbcl/sbcl/${pkgver}/${_realname}-${pkgver}-arm64-windows-binary.msi")
     sha256sums+=('078792abcb2c9432c92af689eb0da6fbb0ed458e3bb83cd2a68409e72c43cc16')
   else
@@ -57,7 +57,7 @@ build() {
   if (( _bootstrap )); then
     mkdir -p "${srcdir}/sbcl-bootstrap"
     cd "${srcdir}/sbcl-bootstrap"
-    if [[ ${MSYSTEM} == CLANGARM64 ]]; then
+    if [[ ${CARCH} == aarch64 ]]; then
       msiextract "${srcdir}/${_realname}-${pkgver}-arm64-windows-binary.msi"
     else
       msiextract "${srcdir}/${_realname}-${pkgver}-x86-64-windows-binary.msi"
@@ -67,7 +67,7 @@ build() {
   fi
 
   export LINKFLAGS="${LDFLAGS}"
-  if [[ ${MSYSTEM} == CLANGARM64 ]]; then
+  if [[ ${CARCH} == aarch64 ]]; then
     ./make.sh sbcl --arch=arm64 --prefix="${MINGW_PREFIX}" --fancy
   else
     ./make.sh sbcl --prefix="${MINGW_PREFIX}" --fancy

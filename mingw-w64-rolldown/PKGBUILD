@@ -42,7 +42,7 @@ build() {
   export CMAKE_GENERATOR="Ninja"
 
   local _cpu=x64
-  if [[ ${MSYSTEM} == CLANGARM64 ]]; then
+  if [[ ${CARCH} == aarch64 ]]; then
     _cpu=arm64
   fi
   local _arch="win32-${_cpu}-gnu"
@@ -58,7 +58,7 @@ build() {
 
 package() {
   local _cpu=x64
-  if [[ ${MSYSTEM} == CLANGARM64 ]]; then
+  if [[ ${CARCH} == aarch64 ]]; then
     _cpu=arm64
   fi
   local _arch="win32-${_cpu}-gnu"

@@ -62,7 +62,7 @@ prepare() {
   cd emscripten
 
   local _cpu=x64
-  if [[ ${MSYSTEM} == CLANGARM64 ]]; then
+  if [[ ${CARCH} == aarch64 ]]; then
     _cpu=arm64
   fi
   

@@ -44,7 +44,7 @@ makedepends=("${MINGW_PACKAGE_PREFIX}-cc"
              "${MINGW_PACKAGE_PREFIX}-adios2"
              "${MINGW_PACKAGE_PREFIX}-alembic"
              "${MINGW_PACKAGE_PREFIX}-anari-sdk"
-             #$([[ ${MSYSTEM} == CLANGARM64 ]] || echo "${MINGW_PACKAGE_PREFIX}-onnxruntime")
+             #$([[ ${CARCH} == aarch64 ]] || echo "${MINGW_PACKAGE_PREFIX}-onnxruntime")
              "${MINGW_PACKAGE_PREFIX}-boost"
              "${MINGW_PACKAGE_PREFIX}-cgns"
              "${MINGW_PACKAGE_PREFIX}-cli11"

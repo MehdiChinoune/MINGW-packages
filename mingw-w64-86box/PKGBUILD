@@ -54,7 +54,7 @@ build() {
     extra_config+=("-DCMAKE_BUILD_TYPE=Debug")
   fi
 
-  if [[ ${MSYSTEM} == CLANGARM64 ]]; then
+  if [[ ${CARCH} == aarch64 ]]; then
     # Only the "new" dynarec supports ARM
     extra_config+=("-DNEW_DYNAREC=ON")
   fi

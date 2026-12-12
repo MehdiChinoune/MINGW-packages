@@ -55,7 +55,7 @@ build() {
   export CARGO_PROFILE_RELEASE_STRIP="symbols"
   export ZSTD_SYS_USE_PKG_CONFIG=1
 
-  if [ "${MSYSTEM}" = "CLANGARM64" ]; then
+  if [ ${CARCH} = aarch64 ]; then
     export AWS_LC_SYS_NO_JITTER_ENTROPY=1
   fi
 

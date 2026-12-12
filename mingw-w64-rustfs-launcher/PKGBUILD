@@ -40,7 +40,7 @@ prepare() {
   fi
   echo $(jq 'del(.bundle.resources)' $_conf) > $_conf
 
-  # To avoid errors on CLANGARM64
+  # To avoid errors on aarch64
   cargo add wasm-bindgen@0.2.130
 
   cargo fetch --target "${RUST_CHOST}"

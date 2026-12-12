@@ -50,7 +50,7 @@ prepare() {
   apply_patch_with_msg \
     002-no-qt-deployment.patch
 
-  if [[ ${MSYSTEM} == CLANGARM64 ]]; then
+  if [[ ${CARCH} == aarch64 ]]; then
     apply_patch_with_msg \
       003-armv8.2-a.patch
   fi

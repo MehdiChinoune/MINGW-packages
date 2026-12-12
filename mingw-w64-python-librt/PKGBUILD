@@ -46,7 +46,7 @@ prepare() {
   # .github/workflows/buildwheels.yml
   cp -R lib-rt/* .
 
-  if [[ ${MSYSTEM} != CLANGARM64 ]]; then
+  if [[ ${CARCH} != aarch64 ]]; then
     apply_patch_with_msg \
       001-allow-x86-isas.patch
   fi

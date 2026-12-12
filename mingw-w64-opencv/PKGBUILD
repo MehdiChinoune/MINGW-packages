@@ -141,7 +141,7 @@ build() {
     _extra_config+=("-DCMAKE_BUILD_TYPE=Debug")
   fi
 
-  if [ ${MSYSTEM} == "CLANGARM64" ]; then
+  if [[ ${CARCH} == aarch64 ]]; then
     _extra_config+=("-DCPU_DISPATCH=NEON;VFPV3;FP16;NEON_DOTPROD;NEON_FP16;NEON_BF16")
   fi
 

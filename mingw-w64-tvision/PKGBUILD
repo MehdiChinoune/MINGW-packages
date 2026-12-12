@@ -31,7 +31,7 @@ pkgver() {
 }
 
 prepare() {
-  if [[ ${MSYSTEM} == 'CLANGARM64' ]]; then
+  if [[ ${CARCH} == aarch64 ]]; then
     cd "${srcdir}/${_realname}"
     patch -p1 -i "${srcdir}/001-include-stdlib.patch"
   fi

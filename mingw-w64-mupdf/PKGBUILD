@@ -98,7 +98,7 @@ prepare() {
     002-makerules-fix-gl-libraries.patch
 
   # ARM64 don't support CFLAGS -ssme4.1
-  if [ ${MSYSTEM} != "CLANGARM64" ]; then
+  if [ ${CARCH} != aarch64 ]; then
     apply_patch_with_msg \
       003-makerules-fix-inline-error.patch
   fi

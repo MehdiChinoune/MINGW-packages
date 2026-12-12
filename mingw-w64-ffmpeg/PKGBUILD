@@ -81,9 +81,9 @@ makedepends=(
   "${MINGW_PACKAGE_PREFIX}-dlfcn"
   "${MINGW_PACKAGE_PREFIX}-pkgconf"
   "${MINGW_PACKAGE_PREFIX}-vulkan-headers"
-  $([[ ${MINGW_PACKAGE_PREFIX} == *-clang-aarch64* ]] || echo "${MINGW_PACKAGE_PREFIX}-amf-headers")
-  $([[ ${MINGW_PACKAGE_PREFIX} == *-clang-aarch64* ]] || echo "${MINGW_PACKAGE_PREFIX}-ffnvcodec-headers")
-  $([[ ${MINGW_PACKAGE_PREFIX} == *-clang-aarch64* ]] || echo "${MINGW_PACKAGE_PREFIX}-nasm")
+  $([[ ${CARCH} == aarch64 ]] || echo "${MINGW_PACKAGE_PREFIX}-amf-headers")
+  $([[ ${CARCH} == aarch64 ]] || echo "${MINGW_PACKAGE_PREFIX}-ffnvcodec-headers")
+  $([[ ${CARCH} == aarch64 ]] || echo "${MINGW_PACKAGE_PREFIX}-nasm")
 )
 source=(
   "https://ffmpeg.org/releases/${_realname}-${pkgver}.tar.xz"{,.asc}
@@ -191,7 +191,7 @@ build() {
     )
   fi
 
-  if [[ "${MINGW_PACKAGE_PREFIX}" != *clang-aarch64* ]]; then
+  if [[ ${CARCH} != aarch64 ]]; then
     common_config+=(
       --enable-amf
       --enable-nvenc
