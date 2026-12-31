@@ -1,0 +1,44 @@
+--- a/make/modules/java.base/lib/CoreLibraries.gmk
++++ b/make/modules/java.base/lib/CoreLibraries.gmk
+@@ -97,7 +97,7 @@
+     DISABLED_WARNINGS_clang_gzwrite.c := format-nonliteral, \
+     DISABLED_WARNINGS_clang_zip_util.c := unused-function, \
+     JDK_LIBS := libjava libjvm, \
+-    LIBS_unix := $(LIBZ_LIBS), \
++    LIBS := $(LIBZ_LIBS), \
+ ))
+ 
+ TARGETS += $(BUILD_LIBZIP)
+@@ -189,7 +189,7 @@
+     DISABLED_WARNINGS_clang := deprecated-non-prototype format-nonliteral \
+         unused-function, \
+     DISABLED_WARNINGS_clang_java_md_macosx.m := unused-variable, \
+-    LIBS_unix := $(LIBZ_LIBS), \
++    LIBS := $(LIBZ_LIBS), \
+     LIBS_linux := $(LIBDL) $(LIBPTHREAD), \
+     LIBS_macosx := \
+         -framework ApplicationServices \
+--- a/make/modules/java.desktop/lib/ClientLibraries.gmk
++++ b/make/modules/java.desktop/lib/ClientLibraries.gmk
+@@ -91,7 +91,8 @@
+         unused-variable, \
+     DISABLED_WARNINGS_clang := format-nonliteral, \
+     JDK_LIBS := libawt java.base:libjava, \
+-    LIBS_unix := $(LCMS_LIBS) $(LIBM), \
++    LIBS := $(LCMS_LIBS), \
++    LIBS_unix := $(LIBM), \
+ ))
+ 
+ TARGETS += $(BUILD_LIBLCMS)
+--- a/make/modules/java.instrument/Lib.gmk
++++ b/make/modules/java.instrument/Lib.gmk
+@@ -41,8 +41,7 @@
+     CFLAGS_release := -DNO_JPLIS_LOGGING, \
+     LDFLAGS := $(ICONV_LDFLAGS), \
+     JDK_LIBS := java.base:libjava java.base:libjli java.base:libjvm, \
+-    LIBS := $(ICONV_LIBS), \
+-    LIBS_unix := $(LIBZ_LIBS), \
++    LIBS := $(ICONV_LIBS) $(LIBZ_LIBS), \
+     LIBS_macosx := \
+         -framework ApplicationServices \
+         -framework Cocoa \
