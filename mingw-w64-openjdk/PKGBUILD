@@ -31,7 +31,7 @@ makedepends=(
   "${MINGW_PACKAGE_PREFIX}-autotools"
   "${MINGW_PACKAGE_PREFIX}-clang"
   "${MINGW_PACKAGE_PREFIX}-lld"
-  #"${MINGW_PACKAGE_PREFIX}-freetype"
+  "${MINGW_PACKAGE_PREFIX}-freetype"
   "${MINGW_PACKAGE_PREFIX}-giflib"
   #"${MINGW_PACKAGE_PREFIX}-harfbuzz"
   "${MINGW_PACKAGE_PREFIX}-lcms2"
@@ -90,7 +90,7 @@ sha256sums=('93eb9316f5c932929cb91dd6781d5537e972661ac4b9f8037de35bef4e1181bc'
             'de3ee251c1318fada6d9496155429b77c6d8338223c081eac7f89f23fe3dbcfd'
             '962227a2b81ad149141943df9e63d0e2121be8790e0b0510b917efbda9bcb694'
             '84b82b679de3d2f6c665e88b6e63e8413f85acfc34bf5f9cc184f42ebdd5fac0'
-            'e83c626b531e10aa63e991d5dbcd7a1dba53915a619601b22006b3feb5f6ece9')
+            '61e94f37b72ad9f7931a1ecd594d35a3fc915d5f7920268da11047b0ffee744f')
 if (( _bootstrap )); then
   source+=("https://download.bell-sw.com/java/${_releasever}+5/bellsoft-jdk${_releasever}+5-windows-${_arch}.zip")
 fi
@@ -192,6 +192,7 @@ build() {
   "${srcdir}"/${_realname}/configure \
     --with-boot-jdk=${_boot_jdk} \
     --with-stdc++lib=dynamic \
+    --with-freetype=system \
     --with-giflib=system \
     --with-lcms=system \
     --with-libjpeg=system \
@@ -235,7 +236,7 @@ package_openjdk-jre() {
   pkgdesc='OpenJDK Java Runtime Environment (mingw-w64)'
   depends=(
     "${MINGW_PACKAGE_PREFIX}-cc-libs"
-    #"${MINGW_PACKAGE_PREFIX}-freetype"
+    "${MINGW_PACKAGE_PREFIX}-freetype"
     "${MINGW_PACKAGE_PREFIX}-giflib"
     #"${MINGW_PACKAGE_PREFIX}-harfbuzz"
     "${MINGW_PACKAGE_PREFIX}-lcms2"

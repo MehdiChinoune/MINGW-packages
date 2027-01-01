@@ -1,3 +1,17 @@
+--- a/make/autoconf/lib-freetype.m4
++++ b/make/autoconf/lib-freetype.m4
+@@ -128,9 +128,8 @@
+   fi
+ 
+   if test "x$FREETYPE_TO_USE" = "xsystem" && \
+-      (test "x$OPENJDK_TARGET_OS" = "xwindows" || \
+-      test "x$OPENJDK_TARGET_OS" = "xmacosx"); then
+-    AC_MSG_ERROR([Only bundled freetype can be specified on Mac and Windows])
++      test "x$OPENJDK_TARGET_OS" = "xmacosx"; then
++    AC_MSG_ERROR([Only bundled freetype can be specified on Mac])
+   fi
+ 
+   if test "x$with_freetype_include" != "x" ; then
 --- a/make/modules/java.base/lib/CoreLibraries.gmk
 +++ b/make/modules/java.base/lib/CoreLibraries.gmk
 @@ -97,7 +97,7 @@
