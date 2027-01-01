@@ -66,9 +66,10 @@ source=(
   0104-provide-gcc-seh-compat.patch
   0105-do-not-fix-paths-on-msys2-env.patch
   0106-fix-build-with-system-libs.patch
+  0107-fix-build-with-gcc.patch
 )
 sha256sums=('93eb9316f5c932929cb91dd6781d5537e972661ac4b9f8037de35bef4e1181bc'
-            'a0b310042cc66acfc9c1ab09b4b1d824870a8fdd8db539034db1ec6f78a4be5f'
+            'fb49569822fe56c5c637be06ff4ba4da56274b00df5c9ed0b5b61e4d00de784b'
             '3b2f140ab082aed3f2a0e3002889ca957fc8879979de99d0a0940161ac5268d9'
             '19efeff0770ff2a07299b76f20bc266b075c4872c2b9610c5562003f41c7b1aa'
             'd62948d62672099648b0f02f01bae8427ade41beb37ac2c44156c9a7db97154b'
@@ -90,7 +91,8 @@ sha256sums=('93eb9316f5c932929cb91dd6781d5537e972661ac4b9f8037de35bef4e1181bc'
             'de3ee251c1318fada6d9496155429b77c6d8338223c081eac7f89f23fe3dbcfd'
             '962227a2b81ad149141943df9e63d0e2121be8790e0b0510b917efbda9bcb694'
             '84b82b679de3d2f6c665e88b6e63e8413f85acfc34bf5f9cc184f42ebdd5fac0'
-            '61e94f37b72ad9f7931a1ecd594d35a3fc915d5f7920268da11047b0ffee744f')
+            '61e94f37b72ad9f7931a1ecd594d35a3fc915d5f7920268da11047b0ffee744f'
+            '3f74850c9f57ac1380c2975dff2eefda72aac118989b8819bf99ab5bdcfc261f')
 if (( _bootstrap )); then
   source+=("https://download.bell-sw.com/java/${_releasever}+5/bellsoft-jdk${_releasever}+5-windows-${_arch}.zip")
 fi
@@ -136,15 +138,13 @@ prepare() {
     0103-add-support-for-mingw-arm64.patch \
     0104-provide-gcc-seh-compat.patch \
     0105-do-not-fix-paths-on-msys2-env.patch \
-    0106-fix-build-with-system-libs.patch
+    0106-fix-build-with-system-libs.patch \
+    0107-fix-build-with-gcc.patch
 }
 
 build() {
-  export CC=clang
-  export CXX=clang++
-
   local _configure_args=(
-    --with-toolchain-type=clang
+    --with-toolchain-type=${CC}
     --with-vendor-name='MSYS2'
     --with-vendor-url='https://github.com/msys2/MINGW-packages/tree/master/mingw-w64-openjdk'
     --with-vendor-bug-url='https://github.com/msys2/MINGW-packages/issues'

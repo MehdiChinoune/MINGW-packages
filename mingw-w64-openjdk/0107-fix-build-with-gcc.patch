@@ -1,0 +1,27 @@
+--- a/src/hotspot/os/windows/safefetch_windows.hpp
++++ b/src/hotspot/os/windows/safefetch_windows.hpp
+@@ -31,6 +31,16 @@
+ 
+ // On windows, we use structured exception handling to implement SafeFetch
+ 
++#if defined(__GNUC__) && !defined(__clang__)
++// GCC has no MSVC-style __try/__except; probe readability instead.
++template <class T>
++ATTRIBUTE_NO_ASAN inline T SafeFetchXX(const T* adr, T errValue) {
++  if (IsBadReadPtr(adr, sizeof(T))) {
++    return errValue;
++  }
++  return *adr;
++}
++#else
+ template <class T>
+ ATTRIBUTE_NO_ASAN inline T SafeFetchXX(const T* adr, T errValue) {
+   T v = 0;
+@@ -42,6 +52,7 @@
+   }
+   return v;
+ }
++#endif
+ 
+ inline int SafeFetch32_impl(const int* adr, int errValue) {
+   return SafeFetchXX<int>(adr, errValue);

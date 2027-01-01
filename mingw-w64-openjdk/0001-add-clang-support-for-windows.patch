@@ -178,7 +178,7 @@ index 8a08e86..98c6283 100644
  VALID_TOOLCHAINS_macosx="clang"
  VALID_TOOLCHAINS_aix="clang"
 -VALID_TOOLCHAINS_windows="microsoft"
-+VALID_TOOLCHAINS_windows="microsoft clang"
++VALID_TOOLCHAINS_windows="microsoft clang gcc"
  
  # Toolchain descriptions
  TOOLCHAIN_DESCRIPTION_clang="clang/LLVM"
